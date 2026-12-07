@@ -1,12 +1,11 @@
 <?php
 require_once 'functions.php';
-require_once 'functions.php'; // Workshop check: the second include is harmless.
-
+require_once 'functions.php'; 
 $featuredCourses = [
     [
         'title' => 'HTML and CSS Fundamentals',
         'description' => 'Learn how to structure webpages with HTML and style them using CSS, layouts, colors and responsive design.',
-        'image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+        'image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80',
         'alt' => 'Laptop and notebook on a study desk',
         'category' => [
             'Subject' => 'Web development',
@@ -21,7 +20,7 @@ $featuredCourses = [
     [
         'title' => 'Programming Basics',
         'description' => 'Understand variables, conditions, loops and problem-solving.',
-        'image' => 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80',
+        'image' => 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=800&amp;q=80',
         'alt' => 'Programming code displayed on a computer screen',
         'category' => [
             'Subject' => 'Programming',
@@ -36,7 +35,7 @@ $featuredCourses = [
     [
         'title' => 'Introduction to Data',
         'description' => 'Discover how information can be collected, organized and understood.',
-        'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+        'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=800&amp;q=80',
         'alt' => 'Charts and data displayed on a computer',
         'category' => [
             'Subject' => 'Data skills',
@@ -51,7 +50,7 @@ $featuredCourses = [
     [
         'title' => 'Effective Study Methods',
         'description' => 'Build useful study habits, plan your time and prepare for assessments.',
-        'image' => 'https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80',
+        'image' => 'https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&amp;fit=crop&amp;w=800&amp;q=80',
         'alt' => 'Open notebook and books ready for studying',
         'category' => [
             'Subject' => 'Study skills',
@@ -66,7 +65,7 @@ $featuredCourses = [
     [
         'title' => 'Working in Teams',
         'description' => 'Improve communication, teamwork and collaborative project skills.',
-        'image' => 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80',
+        'image' => 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&amp;fit=crop&amp;w=800&amp;q=80',
         'alt' => 'People collaborating and learning together',
         'category' => [
             'Subject' => 'Collaboration',
@@ -81,7 +80,7 @@ $featuredCourses = [
     [
         'title' => 'Build Your First Website',
         'description' => 'Apply what you learn by planning and creating a simple website.',
-        'image' => 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80',
+        'image' => 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=800&amp;q=80',
         'alt' => 'Desktop computer used for a web development project',
         'category' => [
             'Subject' => 'Practical skills',
@@ -143,15 +142,15 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
         <div class="gallery">
           <?php foreach ($featuredCourses as $course): ?>
-          <article class="card<?= $course['featured'] ? ' feature' : '' ?>">
-            <img src="<?= htmlspecialchars($course['image']) ?>"
-                 alt="<?= htmlspecialchars($course['alt']) ?>">
+          <article class="card<?php echo $course['featured'] ? ' feature' : ''; ?>">
+            <img src="<?php echo $course['image']; ?>"
+                 alt="<?php echo $course['alt']; ?>">
             <div class="card-body">
-              <p class="card-meta"><span><?= htmlspecialchars($course['number']) ?></span><?= htmlspecialchars($course['category']['Subject']) ?></p>
-              <h3><?= htmlspecialchars($course['title']) ?></h3>
-              <p><?= htmlspecialchars($course['description']) ?></p>
-              <p><?= htmlspecialchars($course['category']['Level']) ?> · <?= htmlspecialchars($course['category']['Length']) ?></p>
-              <a href="<?= htmlspecialchars($course['link']) ?>" class="card-link"><?= htmlspecialchars($course['linkText']) ?></a>
+              <p class="card-meta"><span><?php echo $course['number']; ?></span><?php echo $course['category']['Subject']; ?></p>
+              <h3><?php echo $course['title']; ?></h3>
+              <p><?php echo $course['description']; ?></p>
+              <p><?php echo $course['category']['Level']; ?> · <?php echo $course['category']['Length']; ?></p>
+              <a href="<?php echo $course['link']; ?>" class="card-link"><?php echo $course['linkText']; ?></a>
             </div>
           </article>
           <?php endforeach; ?>
@@ -163,15 +162,15 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
         <div class="gallery">
           <?php foreach ($beginnerCourses as $course): ?>
-          <article class="card<?= $course['featured'] ? ' feature' : '' ?>">
-            <img src="<?= htmlspecialchars($course['image']) ?>"
-                 alt="<?= htmlspecialchars($course['alt']) ?>">
+          <article class="card<?php echo $course['featured'] ? ' feature' : ''; ?>">
+            <img src="<?php echo $course['image']; ?>"
+                 alt="<?php echo $course['alt']; ?>">
             <div class="card-body">
-              <p class="card-meta"><span><?= htmlspecialchars($course['number']) ?></span><?= htmlspecialchars($course['category']['Subject']) ?></p>
-              <h3><?= htmlspecialchars($course['title']) ?></h3>
-              <p><?= htmlspecialchars($course['description']) ?></p>
-              <p><?= htmlspecialchars($course['category']['Level']) ?> · <?= htmlspecialchars($course['category']['Length']) ?></p>
-              <a href="<?= htmlspecialchars($course['link']) ?>" class="card-link"><?= htmlspecialchars($course['linkText']) ?></a>
+              <p class="card-meta"><span><?php echo $course['number']; ?></span><?php echo $course['category']['Subject']; ?></p>
+              <h3><?php echo $course['title']; ?></h3>
+              <p><?php echo $course['description']; ?></p>
+              <p><?php echo $course['category']['Level']; ?> · <?php echo $course['category']['Length']; ?></p>
+              <a href="<?php echo $course['link']; ?>" class="card-link"><?php echo $course['linkText']; ?></a>
             </div>
           </article>
           <?php endforeach; ?>
@@ -182,10 +181,10 @@ $totalWeeks = getTotalWeeks($featuredCourses);
         <h2>Course at a glance</h2>
         <ul>
           <?php foreach ($courseSummaries as $summary): ?>
-            <li><?= htmlspecialchars($summary) ?></li>
+            <li><?php echo $summary; ?></li>
           <?php endforeach; ?>
         </ul>
-        <p>Total study time: <?= htmlspecialchars(formatDuration($totalWeeks)) ?></p>
+        <p>Total study time: <?php echo formatDuration($totalWeeks); ?></p>
       </section>
 
       <section class="resources-section" id="resources">
