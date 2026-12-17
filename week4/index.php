@@ -99,12 +99,14 @@ $page = 'Course resources';
                 $image = 'uploads/' . rawurlencode($file);
                 $alt = $row['title'];
             } elseif (!validUrl($image)) {
-                $image = 'placeholder.svg';
+                $image = '';
                 $alt = '';
             }
         ?>
           <article class="card<?= $i === 0 ? ' feature' : '' ?>">
-            <img src="<?= e($image) ?>" alt="<?= e($alt) ?>" onerror="this.onerror=null;this.src='placeholder.svg'">
+            <?php if ($image !== ''): ?>
+              <img src="<?= e($image) ?>" alt="<?= e($alt) ?>" onerror="this.remove()">
+            <?php endif; ?>
             <div class="card-body">
               <p class="card-meta"><span><?= e(sprintf('%02d', $offset + $i + 1)) ?></span><?= e($row['subject']) ?> · <?= e($row['resource_type']) ?></p>
               <h3><?= e($row['course_title']) ?></h3>
